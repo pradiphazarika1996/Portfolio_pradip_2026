@@ -1,0 +1,104 @@
+/* =============================================================================
+   TechStack.module.css
+   -----------------------------------------------------------------------------
+   Pixel-sampled from the reference:
+   - card fill matched --surface-container-low exactly (19,28,47), with a
+     faint --glass-border edge — same "Level 1" card language as your other
+     sections, just filled this time (unlike the transparent Stats card).
+   - icon color matched --primary exactly (174,198,255).
+   - label color matched --on-surface-muted (dimmer than --on-surface-variant).
+   - the underline under "Technical Stack" is much dimmer than --primary —
+     it matched --outline-variant, not an accent color.
+   ============================================================================= */
+
+.section {
+  padding-block: var(--scale-xl);
+}
+
+/* ---------- Heading ---------- */
+.heading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--scale-sm);
+  text-align: center;
+  margin-bottom: var(--scale-lg);
+}
+
+.title {
+  font-family: var(--font-geist);
+  font-weight: var(--font-weight-bold);
+  font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
+  line-height: var(--line-height-tight);
+  color: var(--on-surface);
+  margin: 0;
+}
+
+.underline {
+  width: 56px;
+  height: 2px;
+  border-radius: var(--radius-full);
+  background: var(--outline-variant);
+}
+
+/* ---------- Card grid ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: var(--scale-md);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--scale-sm);
+  padding: var(--scale-md) var(--scale-sm);
+  aspect-ratio: 1 / 0.95;
+  background: var(--surface-container-low);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.card:hover {
+  border-color: var(--glass-border-hover);
+  transform: translateY(-2px);
+}
+
+.icon {
+  display: inline-flex;
+  color: var(--primary);
+}
+
+.label {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  color: var(--on-surface-muted);
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1023px) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .label {
+    white-space: normal;
+  }
+}

@@ -1,0 +1,26 @@
+/* =============================================================================
+   Skills.module.css
+   -----------------------------------------------------------------------------
+   Everything else is styled inline via antd's style/styles props (same
+   approach as Projects/Contact) — this file only holds the responsive grid.
+   2 columns matches the reference screenshot (a mobile-width capture);
+   4 columns on desktop divides the 8 placeholder items evenly into 2 rows.
+   ============================================================================= */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+@media (max-width: 1023px) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

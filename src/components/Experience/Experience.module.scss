@@ -1,0 +1,219 @@
+/* =============================================================================
+   Experience.module.css
+   -----------------------------------------------------------------------------
+   Every color/spacing/radius/font value reuses tokens already established
+   across the site: --primary/--tertiary, --on-surface(-variant/-muted),
+   --glass-border, --outline-variant, --radius-*, --scale-*, --font-geist,
+   --font-mono, --glow-primary. The heading (title + underline) reuses the
+   exact pattern from TechStack; the card (transparent, --glass-border,
+   hover lift) reuses the pattern from Stats/Projects/Contact. Tech pills
+   reuse the Projects tag styling. No :global() — the antd <Tag> gets its
+   className applied directly to its root element, same as the antd Input/
+   Button in Contact, so a plain local class reaches it.
+   ============================================================================= */
+
+.section {
+  padding-block: var(--scale-xl);
+}
+
+/* ---------- Heading (same pattern as TechStack) ---------- */
+.heading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--scale-sm);
+  text-align: center;
+  margin-bottom: var(--scale-xl);
+}
+
+.title {
+  font-family: var(--font-geist);
+  font-weight: var(--font-weight-bold);
+  font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
+  line-height: var(--line-height-tight);
+  color: var(--on-surface);
+  margin: 0;
+}
+
+.underline {
+  width: 56px;
+  height: 2px;
+  border-radius: var(--radius-full);
+  background: var(--outline-variant);
+}
+
+.subtitle {
+  max-width: 46ch;
+  color: var(--on-surface-variant);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-body-md);
+  margin: 0;
+}
+
+/* ---------- Timeline ---------- */
+.timeline {
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.item {
+  position: relative;
+  padding-left: var(--scale-lg);
+  padding-bottom: var(--scale-lg);
+}
+
+.item:last-child {
+  padding-bottom: 0;
+}
+
+/* The vertical line — a border on each item, so it naturally stops after
+   the last one instead of needing a separately-measured full-height line. */
+.item::before {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 6px;
+  bottom: 0;
+  width: 1px;
+  background: var(--outline-variant);
+}
+
+.item:last-child::before {
+  display: none;
+}
+
+.dot {
+  position: absolute;
+  left: 0;
+  top: 6px;
+  width: 11px;
+  height: 11px;
+  border-radius: var(--radius-full);
+  background: var(--surface-container-lowest);
+  border: 2px solid var(--outline-variant);
+}
+
+.dotCurrent {
+  border-color: var(--primary);
+  background: var(--primary);
+  box-shadow: var(--glow-primary);
+}
+
+/* ---------- Card (same "outline card" language as Stats/Projects/Contact) ---------- */
+.card {
+  background: transparent;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-xl);
+  padding: var(--scale-md) var(--scale-lg);
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.card:hover {
+  border-color: var(--glass-border-hover);
+  transform: translateY(-2px);
+}
+
+.cardHeader {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--scale-sm);
+  margin-bottom: var(--scale-sm);
+}
+
+.role {
+  font-family: var(--font-geist);
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-lg);
+  color: var(--on-surface);
+  margin: 0 0 2px;
+}
+
+.company {
+  color: var(--primary);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-sm);
+  margin: 0;
+}
+
+.meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.duration {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-label-sm);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--on-surface-variant);
+  white-space: nowrap;
+}
+
+.currentTag {
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  background: var(--brand-soft);
+  color: var(--primary);
+  font-size: 10px;
+}
+
+.location {
+  font-size: var(--font-size-xs);
+  color: var(--on-surface-muted);
+}
+
+.achievements {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0 0 var(--scale-sm);
+  padding-left: 18px;
+  color: var(--on-surface-variant);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-body-md);
+}
+
+.achievements li {
+  padding-left: 4px;
+}
+
+.techList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--scale-xs);
+}
+
+.techTag {
+  background: transparent;
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--radius-full);
+  color: var(--primary);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-label-sm);
+  letter-spacing: var(--tracking-wide);
+  padding: 2px 10px;
+  margin: 0;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 560px) {
+  .cardHeader {
+    flex-direction: column;
+  }
+
+  .meta {
+    align-items: flex-start;
+  }
+}

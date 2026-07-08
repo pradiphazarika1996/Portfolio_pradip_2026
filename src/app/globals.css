@@ -1,0 +1,641 @@
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* ---------- Brand / Semantic Colors ---------- */
+  --primary: #aec6ff; /* electric blue — primary actions, focus rings */
+  --on-primary: #002e6b;
+  --primary-container: #0070f3; /* saturated electric blue — solid CTAs */
+  --on-primary-container: #ffffff;
+  --primary-fixed: #d8e2ff;
+  --primary-fixed-dim: #aec6ff;
+  --on-primary-fixed: #001a43;
+  --on-primary-fixed-variant: #004397;
+  --inverse-primary: #0059c5;
+
+  --secondary: #dbb8ff; /* indigo/purple — depth, secondary accents */
+  --on-secondary: #470083;
+  --secondary-container: #6807ba;
+  --on-secondary-container: #d0a6ff;
+  --secondary-fixed: #efdbff;
+  --secondary-fixed-dim: #dbb8ff;
+  --on-secondary-fixed: #2b0052;
+  --on-secondary-fixed-variant: #6600b7;
+
+  --tertiary: #00ddd6; /* cyan — rare, high-signal accents */
+  --on-tertiary: #003735;
+  --tertiary-container: #008480;
+  --on-tertiary-container: #fefffe;
+  --tertiary-fixed: #47faf3;
+  --tertiary-fixed-dim: #00ddd6;
+  --on-tertiary-fixed: #00201f;
+  --on-tertiary-fixed-variant: #00504d;
+
+  --error: #ffb4ab;
+  --on-error: #690005;
+  --error-container: #93000a;
+  --on-error-container: #ffdad6;
+  --warning: #f5b942;
+  --success: var(--tertiary);
+
+  /* ---------- Surfaces (tonal layering) ---------- */
+  --background: #0b1326;
+  --on-background: #dae2fd;
+  --surface: #0b1326;
+  --surface-dim: #0b1326;
+  --surface-bright: #31394d;
+  --surface-container-lowest: #060e20; /* recessed / base level */
+  --surface-container-low: #131b2e;
+  --surface-container: #171f33; /* default card surface */
+  --surface-container-high: #222a3d;
+  --surface-container-highest: #2d3449;
+  --surface-variant: #2d3449;
+  --inverse-surface: #dae2fd;
+  --inverse-on-surface: #283044;
+
+  /* ---------- Text / On-Surface ---------- */
+  --on-surface: #dae2fd;
+  --on-surface-variant: #c1c6d7;
+  --on-surface-muted: #8b90a0;
+
+  /* ---------- Outlines ---------- */
+  --outline: #8b90a0;
+  --outline-variant: #414754;
+  --surface-tint: #aec6ff;
+
+  /* ---------- Elevation glow (tinted, never plain gray/black) ---------- */
+  --shadow-tint: 217, 91%, 60%; /* HSL channels of primary, for rgba() glows */
+  --shadow-ambient-sm: 0 2px 8px rgba(0, 112, 243, 0.1);
+  --shadow-ambient-md: 0 6px 20px rgba(0, 112, 243, 0.16);
+  --shadow-ambient-lg: 0 16px 40px rgba(0, 112, 243, 0.22);
+  --glow-primary: 0 0 20px rgba(174, 198, 255, 0.25);
+  --glow-success: 0 0 18px rgba(0, 221, 214, 0.3);
+  --glow-error: 0 0 18px rgba(255, 180, 171, 0.28);
+
+  /* ---------- Glassmorphism (Level 2 / overlays) ---------- */
+  --glass-fill: rgba(19, 27, 46, 0.7); /* "slate / 0.7" */
+  --glass-blur: 20px;
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-border-hover: rgba(255, 255, 255, 0.3);
+
+  /* ---------- Legacy aliases (kept for backward-compat with existing components) ---------- */
+  --brand: var(--primary-container);
+  --brand-strong: var(--inverse-primary);
+  --brand-soft: rgba(0, 112, 243, 0.14);
+  --secondary-soft: rgba(219, 184, 255, 0.12);
+  --neutral: var(--background);
+  --black: #050a16;
+  --white: #ffffff;
+  --gray: var(--surface-container-low);
+  --gray-light: var(--surface-container);
+  --color-success: var(--tertiary);
+  --color-error: var(--error);
+  --foreground: var(--on-surface);
+}
+
+/* =============================================================================
+   2. DESIGN TOKENS — LIGHT THEME
+   Derived using the same M3-style tonal relationships, inverted for a bright
+   canvas. Same variable names, so components never need to branch on theme.
+   ============================================================================= */
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* ---------- Brand / Semantic Colors ---------- */
+  --primary: #0059c5;
+  --on-primary: #ffffff;
+  --primary-container: #0070f3;
+  --on-primary-container: #ffffff;
+  --primary-fixed: #d8e2ff;
+  --primary-fixed-dim: #aec6ff;
+  --on-primary-fixed: #001a43;
+  --on-primary-fixed-variant: #004397;
+  --inverse-primary: #aec6ff;
+
+  --secondary: #6807ba;
+  --on-secondary: #ffffff;
+  --secondary-container: #efdbff;
+  --on-secondary-container: #2b0052;
+  --secondary-fixed: #efdbff;
+  --secondary-fixed-dim: #dbb8ff;
+  --on-secondary-fixed: #2b0052;
+  --on-secondary-fixed-variant: #6600b7;
+
+  --tertiary: #008480;
+  --on-tertiary: #ffffff;
+  --tertiary-container: #47faf3;
+  --on-tertiary-container: #00201f;
+  --tertiary-fixed: #47faf3;
+  --tertiary-fixed-dim: #00ddd6;
+  --on-tertiary-fixed: #00201f;
+  --on-tertiary-fixed-variant: #00504d;
+
+  --error: #ba1a1a;
+  --on-error: #ffffff;
+  --error-container: #ffdad6;
+  --on-error-container: #410002;
+  --warning: #a15c00;
+  --success: var(--tertiary);
+
+  /* ---------- Surfaces ---------- */
+  --background: #f7f9fc;
+  --on-background: #0b1326;
+  --surface: #f7f9fc;
+  --surface-dim: #d7dae2;
+  --surface-bright: #f7f9fc;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #f1f4f9;
+  --surface-container: #e9edf5;
+  --surface-container-high: #dde3ee;
+  --surface-container-highest: #ccd4e3;
+  --surface-variant: #e0e3ec;
+  --inverse-surface: #0b1326;
+  --inverse-on-surface: #dae2fd;
+
+  /* ---------- Text / On-Surface ---------- */
+  --on-surface: #0b1326;
+  --on-surface-variant: #47506b;
+  --on-surface-muted: #6b7488;
+
+  /* ---------- Outlines ---------- */
+  --outline: #767a8a;
+  --outline-variant: #d1d5df;
+  --surface-tint: #0059c5;
+
+  /* ---------- Elevation ---------- */
+  --shadow-tint: 217, 91%, 45%;
+  --shadow-ambient-sm: 0 2px 8px rgba(0, 89, 197, 0.07);
+  --shadow-ambient-md: 0 6px 20px rgba(0, 89, 197, 0.1);
+  --shadow-ambient-lg: 0 16px 40px rgba(0, 89, 197, 0.14);
+  --glow-primary: 0 0 20px rgba(0, 89, 197, 0.16);
+  --glow-success: 0 0 18px rgba(0, 132, 128, 0.2);
+  --glow-error: 0 0 18px rgba(186, 26, 26, 0.18);
+
+  /* ---------- Glassmorphism ---------- */
+  --glass-fill: rgba(255, 255, 255, 0.7);
+  --glass-blur: 20px;
+  --glass-border: rgba(11, 19, 38, 0.08);
+  --glass-border-hover: rgba(11, 19, 38, 0.16);
+
+  /* ---------- Legacy aliases ---------- */
+  --brand: var(--primary-container);
+  --brand-strong: var(--primary);
+  --brand-soft: rgba(0, 112, 243, 0.1);
+  --secondary-soft: rgba(104, 7, 186, 0.08);
+  --neutral: var(--background);
+  --black: #0b1326;
+  --white: #ffffff;
+  --gray: var(--surface-container-low);
+  --gray-light: var(--surface-container);
+  --color-success: var(--tertiary);
+  --color-error: var(--error);
+  --foreground: var(--on-surface);
+}
+
+/* =============================================================================
+   3. TYPOGRAPHY TOKENS
+   Triple-font system: Geist (display/headlines), Inter (body), JetBrains Mono
+   (metadata, tags, code). Values below are shared across themes.
+   ============================================================================= */
+:root {
+  --font-geist: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-inter: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", monospace;
+
+  /* Legacy alias used by some existing components */
+  --font-jakarta: var(--font-geist);
+
+  /* ---- Type scale (desktop) ---- */
+  --font-size-display-lg: 4rem; /* 64px */
+  --font-size-headline-md: 2rem; /* 32px */
+  --font-size-5xl: 3rem;
+  --font-size-4xl: 2.25rem;
+  --font-size-3xl: 1.875rem;
+  --font-size-2xl: 1.5rem;
+  --font-size-xl: 1.25rem;
+  --font-size-lg: 1.125rem;
+  --font-size-base: 1rem;
+  --font-size-body-lg: 1.125rem; /* 18px */
+  --font-size-body-md: 1rem; /* 16px */
+  --font-size-sm: 0.875rem;
+  --font-size-xs: 0.75rem;
+  --font-size-label-mono: 0.875rem; /* 14px */
+  --font-size-label-sm: 0.6875rem;
+  --font-size-label-caps: 0.75rem; /* 12px */
+
+  /* ---- Type scale (mobile) ---- */
+  --font-size-display-lg-mobile: 2.5rem; /* 40px */
+
+  /* ---- Weights ---- */
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* ---- Line heights ---- */
+  --line-height-display: 1.1;
+  --line-height-display-mobile: 1.2;
+  --line-height-headline: 1.3;
+  --line-height-body-lg: 1.6;
+  --line-height-body-md: 1.5;
+  --line-height-label: 1.4;
+  --line-height-caps: 1;
+  --line-height-tight: 1.2;
+
+  /* ---- Letter spacing ---- */
+  --tracking-display: -0.04em;
+  --tracking-display-mobile: -0.02em;
+  --tracking-headline: -0.02em;
+  --tracking-body: 0em;
+  --tracking-label-mono: 0.05em;
+  --tracking-wide: 0.1em; /* used for uppercase labels/caps */
+}
+
+/* =============================================================================
+   4. SHAPE / RADIUS TOKENS
+   Soft geometry: precision-tool radii on controls, clearer radii on containers.
+   ============================================================================= */
+:root {
+  --radius-sm: 0.125rem; /* 2px */
+  --radius-base: 0.25rem; /* 4px — buttons, inputs */
+  --radius-md: 0.375rem; /* 6px */
+  --radius-lg: 0.5rem; /* 8px */
+  --radius-xl: 0.75rem; /* 12px — cards, modals, containers */
+  --radius-full: 9999px; /* pills, avatars, badges */
+}
+
+/* =============================================================================
+   5. SPACING / LAYOUT TOKENS
+   8px base scale with a fluid, editorial-width container grid.
+   ============================================================================= */
+:root {
+  --container-max: 1200px;
+  --gutter: 24px;
+  --margin-mobile: 20px;
+  --margin-tablet: 32px;
+  --margin-desktop: 64px;
+
+  --scale-xs: 4px;
+  --scale-sm: 8px;
+  --scale-md: 16px;
+  --scale-lg: 32px;
+  --scale-xl: 64px;
+
+  /* ---- Form defaults ---- */
+  --input-height: 44px;
+  --label-font-weight: 500;
+  --input-bg: var(--surface-container-lowest);
+  --input-bg-focus: var(--surface-container-lowest);
+  --input-bg-autofill: var(--surface-container-lowest);
+
+  /* ---- Breakpoints (reference only — use in media queries directly) ---- */
+  --bp-mobile: 480px;
+  --bp-tablet: 768px;
+  --bp-desktop: 1024px;
+  --bp-wide: 1280px;
+}
+
+/* =============================================================================
+   6. GLOBAL RESET & BASE STYLES
+   ============================================================================= */
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+  font-family: var(--font-inter);
+}
+
+html,
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
+  color: var(--on-surface);
+  background: var(--background);
+  font-family: var(--font-inter);
+  font-size: var(--font-size-body-md);
+  line-height: var(--line-height-body-md);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---- Scrollbar ---- */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--outline-variant);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--outline);
+}
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--outline-variant) transparent;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* =============================================================================
+   7. TYPOGRAPHY — ELEMENT DEFAULTS
+   ============================================================================= */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-geist);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+  letter-spacing: var(--tracking-headline);
+  color: var(--on-surface);
+}
+
+h1 {
+  font-size: var(--font-size-display-lg);
+  line-height: var(--line-height-display);
+  letter-spacing: var(--tracking-display);
+  margin-bottom: var(--scale-sm);
+}
+@media (max-width: 768px) {
+  h1 {
+    font-size: var(--font-size-display-lg-mobile);
+    line-height: var(--line-height-display-mobile);
+    letter-spacing: var(--tracking-display-mobile);
+  }
+}
+
+h2 {
+  font-size: var(--font-size-headline-md);
+  line-height: var(--line-height-headline);
+  margin-bottom: var(--scale-sm);
+}
+h3 {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  margin-bottom: var(--scale-sm);
+}
+h4 {
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+}
+h5 {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+}
+h6 {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+}
+
+p {
+  font-family: var(--font-inter);
+  font-size: var(--font-size-body-md);
+  line-height: var(--line-height-body-md);
+  color: var(--on-surface-variant);
+}
+.text-body-lg {
+  font-size: var(--font-size-body-lg);
+  line-height: var(--line-height-body-lg);
+}
+
+code,
+pre,
+kbd,
+samp {
+  font-family: var(--font-mono);
+}
+
+/* =============================================================================
+   8. UTILITY / SIGNATURE COMPONENT CLASSES
+   Kept as classes (rather than component-library overrides) since they're
+   used directly across templates.
+   ============================================================================= */
+
+/* ---- Brand wordmark ---- */
+.brand-accent {
+  color: var(--primary-container);
+}
+
+/* ---- Hero stat number ---- */
+.stat-hero {
+  color: var(--primary-container);
+  font-family: var(--font-geist);
+  font-weight: var(--font-weight-bold);
+}
+
+/* ---- Card stat numbers ---- */
+.stat-free {
+  color: var(--tertiary);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-3xl);
+  font-family: var(--font-geist);
+}
+.stat-low {
+  color: var(--error);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-3xl);
+  font-family: var(--font-geist);
+}
+.stat-suffix {
+  color: var(--on-surface-muted);
+  font-size: var(--font-size-xs);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+}
+
+/* ---- Mono label / metadata chip ---- */
+.label-mono {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-label-mono);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--tracking-label-mono);
+}
+.label-caps {
+  font-family: var(--font-inter);
+  font-size: var(--font-size-label-caps);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-caps);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+}
+
+/* ---- Category chip ---- */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  background: var(--surface-container);
+  border: 1px solid var(--outline-variant);
+  color: var(--on-surface-variant);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-label-sm);
+  font-weight: var(--font-weight-medium);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+}
+
+/* ---- Filter pill ---- */
+.filter-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 22px;
+  border-radius: var(--radius-full);
+  background: var(--surface-container-lowest);
+  border: 1px solid var(--outline-variant);
+  color: var(--on-surface);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  box-shadow: var(--shadow-ambient-sm);
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+.filter-pill:hover {
+  box-shadow: var(--shadow-ambient-md);
+  border-color: var(--glass-border-hover);
+}
+.filter-pill.is-active {
+  background: var(--primary-container);
+  border-color: transparent;
+  color: var(--on-primary-container);
+}
+
+/* ---- Primary CTA ---- */
+.btn-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 28px;
+  border-radius: var(--radius-base);
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  border: 1px solid transparent;
+  box-shadow: var(--shadow-ambient-sm);
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+.btn-cta:hover {
+  box-shadow: var(--glow-primary), var(--shadow-ambient-md);
+  transform: translateY(-1px);
+}
+.btn-cta:active {
+  transform: translateY(0);
+}
+
+/* ---- Notification badge ---- */
+.notif-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  border-radius: var(--radius-full);
+  font-size: 0.625rem;
+  font-weight: var(--font-weight-bold);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---- Tonal layering: cards / sections (Level 1) ---- */
+.surface-card {
+  background: var(--surface-container);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-xl);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.surface-card:hover {
+  border-color: var(--glass-border-hover);
+  box-shadow: var(--glow-primary);
+}
+
+/* ---- Glassmorphism overlay (Level 2: modals, drawers, popovers) ---- */
+.surface-glass {
+  background: var(--glass-fill);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border-hover);
+  border-radius: var(--radius-xl);
+}
+
+/* ---- Bloom / glow hover effect for interactive elements ---- */
+.bloom-hover {
+  transition:
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
+}
+.bloom-hover:hover {
+  box-shadow: var(--glow-primary);
+}
+
+/* ---- Responsive container ---- */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--margin-mobile);
+}
+@media (min-width: 768px) {
+  .container {
+    padding-inline: var(--margin-tablet);
+  }
+}
+@media (min-width: 1024px) {
+  .container {
+    padding-inline: var(--margin-desktop);
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+@media (min-width: 1024px) {
+  html {
+    scroll-padding-top: 92px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

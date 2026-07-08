@@ -1,0 +1,187 @@
+/* =============================================================================
+   Hero.module.css
+   -----------------------------------------------------------------------------
+   Only layout/composition rules live here. Every color, radius, spacing and
+   font value references a token already in your globals.css (same "Kinetic
+   Precision" system used by the header): --background, --primary, --tertiary,
+   --on-primary, --on-surface, --on-surface-variant, --surface-container-low,
+   --surface-container-high, --outline-variant, --radius-base, --scale-*,
+   --font-geist, --font-mono, --glow-primary.
+
+   The "digital systems" highlight is a genuine left-to-right gradient from
+   --primary to --tertiary (confirmed by sampling the reference screenshot —
+   it isn't a flat color), done with a background-clip: text span.
+   ============================================================================= */
+
+.hero {
+  position: relative;
+  overflow: hidden; /* contains the ambient glow so it can't cause horizontal scroll */
+  background: var(--background);
+  padding-block: clamp(64px, 10vw, 128px);
+}
+
+/* ---------- Ambient top-left glow ---------- */
+.glow {
+  position: absolute;
+  top: -120px;
+  left: -120px;
+  width: 420px;
+  height: 420px;
+  border-radius: var(--radius-full);
+  background: radial-gradient(circle, var(--brand-soft) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* ---------- Content column ---------- */
+.content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--scale-md);
+  max-width: 800px;
+  text-align: center;
+}
+
+/* ---------- Availability badge ---------- */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--scale-xs);
+  padding: 8px 16px;
+  border-radius: var(--radius-full);
+  background: var(--surface-container-low);
+  border: 1px solid var(--outline-variant);
+  color: var(--primary);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-label-sm);
+  font-weight: var(--font-weight-medium);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+}
+
+.badgeDot {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background: var(--tertiary);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(0.85);
+  }
+}
+
+/* ---------- Headline ---------- */
+.headline {
+  font-family: var(--font-geist);
+  font-weight: var(--font-weight-bold);
+  font-size: clamp(3rem, 2.1rem + 4.2vw, 3.75rem);
+  line-height: var(--line-height-tight);
+  letter-spacing: var(--tracking-headline);
+  color: var(--on-surface);
+  margin: 0;
+}
+
+.gradientText {
+  background: linear-gradient(90deg, var(--primary) 0%, var(--tertiary) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: var(
+    --primary
+  ); /* fallback for browsers without background-clip: text */
+  -webkit-text-fill-color: transparent;
+}
+
+/* ---------- Subtext ---------- */
+.subtext {
+  max-width: 620px;
+  color: var(--on-surface-variant);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-body-md);
+  margin: 0;
+}
+
+/* ---------- Actions ---------- */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--scale-sm);
+  margin-top: var(--scale-xs);
+}
+
+.primaryBtn,
+.secondaryBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: var(--radius-base);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    box-shadow 0.2s ease,
+    transform 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.primaryBtn {
+  background: var(--primary);
+  color: var(--on-primary);
+  border: 1px solid transparent;
+}
+
+.primaryBtn:hover {
+  box-shadow: var(--glow-primary);
+  transform: translateY(-1px);
+}
+
+.primaryBtn:active {
+  transform: translateY(0);
+}
+
+.arrowIcon {
+  transition: transform 0.2s ease;
+}
+
+.primaryBtn:hover .arrowIcon {
+  transform: translateX(3px);
+}
+
+.secondaryBtn {
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  border: 1px solid var(--outline-variant);
+}
+
+.secondaryBtn:hover {
+  background: var(--surface-container-high);
+  border-color: var(--glass-border-hover);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 480px) {
+  .actions {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+
+  .primaryBtn,
+  .secondaryBtn {
+    width: 100%;
+  }
+}

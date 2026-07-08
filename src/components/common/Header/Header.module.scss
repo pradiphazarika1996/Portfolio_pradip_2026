@@ -1,0 +1,342 @@
+/* =============================================================================
+   Header.module.css — Dev Portfolio header
+   -----------------------------------------------------------------------------
+   Only layout rules live here. Every color/spacing/radius value references a
+   token already defined in your globals.css ("Kinetic Precision" system):
+   --background, --primary, --on-primary, --on-surface, --on-surface-variant,
+   --on-surface-muted, --outline-variant, --surface-container-high,
+   --radius-*, --scale-*, --font-mono, --shadow-ambient-sm, --glow-primary.
+   Nothing here hardcodes a new color.
+
+   Breakpoint (1024px) is written as a literal since custom properties can't
+   be used inside @media conditions. Below it: hamburger + dropdown menu.
+   At/above it: full inline nav, no hamburger.
+   ============================================================================= */
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  width: 100%;
+  background: var(--background);
+  border-bottom: 1px solid var(--outline-variant);
+  transition: box-shadow 0.2s ease;
+}
+
+.headerElevated {
+  box-shadow: var(--shadow-ambient-sm);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--scale-md);
+  height: 64px;
+}
+
+@media (min-width: 1024px) {
+  .inner {
+    height: 76px;
+  }
+}
+
+/* ---------- Logo ---------- */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--scale-xs);
+  color: var(--on-surface);
+  flex-shrink: 0;
+  min-width: 0;
+}
+
+// .logoIcon {
+//   display: inline-flex;
+//   color: var(--primary);
+//   line-height: 1;
+//   flex-shrink: 0;
+// }
+/* BEFORE (remove): */
+/*
+.logoIcon {
+  display: inline-flex;
+  color: var(--primary-container);
+  line-height: 1;
+}
+*/
+
+/* AFTER (add): */
+.logoIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, var(--primary), var(--tertiary));
+  color: var(--on-primary);
+  font-family: var(--font-geist);
+  font-weight: var(--font-weight-bold);
+  font-size: 13px;
+  line-height: 1;
+}
+
+.logoText {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+  color: var(--on-surface-variant);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+ 
+}
+
+.logoStrong {
+  font-weight: var(--font-weight-bold);
+  color: var(--on-surface);
+  font-size: var(--font-size-base);
+}
+
+/* ---------- Desktop nav (hidden below 1024px) ---------- */
+.nav {
+  display: none;
+}
+
+.navList {
+  display: flex;
+  align-items: center;
+  gap: var(--scale-lg);
+  list-style: none;
+}
+
+.navLink {
+  position: relative;
+  display: inline-block;
+  padding-block: var(--scale-xs);
+  color: var(--on-surface-variant);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.navLink:hover {
+  color: var(--on-surface);
+}
+
+.navLinkActive {
+  color: var(--primary);
+  font-weight: var(--font-weight-semibold);
+}
+
+.navLinkActive::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 2px;
+  background: var(--primary);
+  border-radius: var(--radius-full);
+}
+
+@media (min-width: 1024px) {
+  .nav {
+    display: block;
+  }
+}
+
+/* ---------- Right-hand actions: theme toggle + CTA + hamburger ---------- */
+.actions {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--scale-sm);
+  flex-shrink: 0;
+}
+
+.themeToggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-base);
+  color: var(--on-surface-muted);
+  cursor: pointer;
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.themeToggle:hover {
+  color: var(--on-surface);
+  background: var(--surface-container-high);
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 18px;
+  border-radius: var(--radius-base);
+  background: var(--primary);
+  color: var(--on-primary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.cta:hover {
+  box-shadow: var(--glow-primary);
+  transform: translateY(-1px);
+}
+
+.cta:active {
+  transform: translateY(0);
+}
+
+/* CTA lives in the top bar on desktop, and inside the mobile menu on mobile —
+   never both, so it's never shown twice. */
+.ctaDesktop {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .ctaDesktop {
+    display: inline-flex;
+  }
+}
+
+/* ---------- Hamburger toggle (mobile/tablet only) ---------- */
+.menuToggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-base);
+  cursor: pointer;
+}
+
+.menuToggle:hover {
+  background: var(--surface-container-high);
+}
+
+@media (min-width: 1024px) {
+  .menuToggle {
+    display: none;
+  }
+}
+
+.hamburger {
+  position: relative;
+  display: inline-block;
+  width: 20px;
+  height: 14px;
+}
+
+.hamburger span {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--on-surface);
+  border-radius: var(--radius-full);
+  transition:
+    transform 0.25s ease,
+    opacity 0.2s ease,
+    top 0.25s ease;
+}
+
+.hamburger span:nth-child(1) {
+  top: 0;
+}
+.hamburger span:nth-child(2) {
+  top: 6px;
+}
+.hamburger span:nth-child(3) {
+  top: 12px;
+}
+
+.hamburgerOpen span:nth-child(1) {
+  top: 6px;
+  transform: rotate(45deg);
+}
+.hamburgerOpen span:nth-child(2) {
+  opacity: 0;
+}
+.hamburgerOpen span:nth-child(3) {
+  top: 6px;
+  transform: rotate(-45deg);
+}
+
+/* ---------- Mobile dropdown menu ---------- */
+/* grid-template-rows 0fr -> 1fr is an animatable "auto height" technique —
+   no JS height measurement, no layout shift, and it respects the
+   prefers-reduced-motion override already in globals.css. */
+.mobileMenu {
+  display: grid;
+  grid-template-rows: 0fr;
+  background: var(--background);
+  border-bottom: 1px solid var(--outline-variant);
+  transition: grid-template-rows 0.3s ease;
+}
+
+.mobileMenuOpen {
+  grid-template-rows: 1fr;
+}
+
+.mobileMenuContent {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.mobileNavList {
+  display: flex;
+  flex-direction: column;
+  list-style: none;
+  padding: var(--scale-sm) var(--margin-mobile) 0;
+}
+
+.mobileNavLink {
+  display: flex;
+  align-items: center;
+  min-height: 48px; /* touch-friendly target */
+  color: var(--on-surface-variant);
+  text-decoration: none;
+  font-size: var(--font-size-base);
+  border-bottom: 1px solid var(--outline-variant);
+  transition: color 0.2s ease;
+}
+
+.mobileNavLink:hover {
+  color: var(--on-surface);
+}
+
+.mobileNavLink.navLinkActive::after {
+  /* the underline trick from the desktop nav doesn't read well in a
+     vertical list — use the plain color/weight change from .navLinkActive
+     instead and skip the absolute-positioned underline here. */
+  content: none;
+}
+
+.mobileCta {
+  margin: var(--scale-md) var(--margin-mobile);
+  width: calc(100% - 2 * var(--margin-mobile));
+}
+
+@media (min-width: 1024px) {
+  .mobileMenu {
+    display: none;
+  }
+}

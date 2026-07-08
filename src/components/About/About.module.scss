@@ -1,0 +1,216 @@
+.section {
+  padding-block: var(--scale-xl);
+}
+
+.profileImage {
+  object-fit: cover;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: var(--scale-xl);
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Left: profile placeholder ---------- */
+.imageCol {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--scale-md);
+  position: sticky;
+  top: 96px;
+}
+
+@media (max-width: 900px) {
+  .imageCol {
+    position: static;
+  }
+}
+
+.imageFrame {
+  position: relative;
+  width: 100%;
+  max-width: 320px;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-xl);
+  background: linear-gradient(
+    145deg,
+    var(--surface-container-low),
+    var(--surface-container)
+  );
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glow-primary);
+  overflow: hidden;
+}
+
+.monogram {
+  font-family: var(--font-geist);
+  font-weight: var(--font-weight-bold);
+  font-size: 4rem;
+  background: linear-gradient(90deg, var(--primary) 0%, var(--tertiary) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: var(--primary);
+  -webkit-text-fill-color: transparent;
+}
+
+.socialRow {
+  display: flex;
+}
+
+.socialLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-lg);
+  background: var(--surface-container-high);
+  color: var(--on-surface-variant);
+  font-size: 18px;
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.socialLink:hover {
+  color: var(--primary);
+  background: var(--surface-container-highest);
+}
+
+/* ---------- Right: content ---------- */
+.eyebrow {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-label-sm);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--primary);
+  margin-bottom: var(--scale-sm);
+}
+
+.title {
+  font-family: var(--font-geist) !important;
+  color: var(--on-surface) !important;
+  margin: 0 0 var(--scale-md) !important;
+}
+
+.bio {
+  color: var(--on-surface-variant) !important;
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-body-md);
+}
+
+/* ---------- Stats ---------- */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--scale-sm);
+  margin: var(--scale-md) 0;
+  padding: var(--scale-md) 0;
+  border-top: 1px solid var(--glass-border);
+  border-bottom: 1px solid var(--glass-border);
+}
+
+@media (max-width: 480px) {
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.statValue {
+  font-family: var(--font-geist);
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-xl);
+  color: var(--primary);
+}
+
+.statLabel {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--on-surface-muted);
+}
+
+/* ---------- Core strengths ---------- */
+.strengths {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--scale-xs);
+  margin-bottom: var(--scale-lg);
+}
+
+.strengthTag {
+  background: transparent;
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--radius-full);
+  color: var(--primary);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-label-sm);
+  letter-spacing: var(--tracking-wide);
+  padding: 3px 12px;
+  margin: 0;
+}
+
+/* ---------- Actions ---------- */
+.primaryBtn {
+  background: var(--primary);
+  border-color: transparent;
+  color: var(--on-primary);
+  font-weight: var(--font-weight-bold);
+}
+
+.primaryBtn:hover {
+  background: var(--primary);
+  color: var(--on-primary);
+  box-shadow: var(--glow-primary);
+}
+
+.secondaryBtn {
+  background: var(--surface-container-low);
+  border-color: var(--outline-variant);
+  color: var(--on-surface);
+  font-weight: var(--font-weight-bold);
+}
+
+.secondaryBtn:hover {
+  background: var(--surface-container-high);
+  border-color: var(--glass-border-hover);
+  color: var(--on-surface);
+}
+
+/* Everything else is inline via antd's style props (Avatar, Statistic,
+   Button, Tag, Typography) — this is the one thing that can't be inline:
+   the column count swap at the tablet breakpoint. */
+
+// .grid {
+//   display: grid;
+//   grid-template-columns: 320px 1fr;
+//   gap: var(--scale-xl);
+//   align-items: start;
+// }
+
+// @media (max-width: 900px) {
+//   .grid {
+//     grid-template-columns: 1fr;
+//   }
+// }

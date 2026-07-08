@@ -1,0 +1,31 @@
+/* Since we're on plain FloatButton now (not FloatButton.BackTop), the
+   visibility fade/slide is ours to handle — this is what replaces
+   antd's BackTop's built-in show/hide transition. */
+
+.button {
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.2s ease;
+  pointer-events: none;
+}
+
+.visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.hidden {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+.button:hover {
+  transform: scale(1.08);
+  box-shadow: var(--glow-primary);
+}
+
+.button:active {
+  transform: scale(0.96);
+}

@@ -1,0 +1,174 @@
+/* =============================================================================
+   Contact.module.css
+   -----------------------------------------------------------------------------
+   Plain CSS Modules only — no :global(). Every class here (.input,
+   .submitBtn, .formItem) is applied directly via className on the antd
+   component, so plain local selectors are enough to reach the real
+   <input>/<textarea>/<button> element underneath; no need to reference
+   antd's own class names at all.
+   ============================================================================= */
+
+.section {
+  padding-block: var(--scale-xl);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--scale-xl);
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Left column ---------- */
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--scale-md);
+}
+
+.headline {
+  font-family: var(--font-geist);
+  font-weight: var(--font-weight-bold);
+  font-size: clamp(1.75rem, 1.3rem + 2vw, 2.75rem);
+  line-height: var(--line-height-tight);
+  color: var(--on-surface);
+  margin: 0;
+}
+
+.gradientText {
+  font-style: italic;
+  background: linear-gradient(90deg, var(--primary) 0%, var(--tertiary) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: var(--primary);
+  -webkit-text-fill-color: transparent;
+}
+
+.subtext {
+  max-width: 42ch;
+  color: var(--on-surface-variant);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-body-md);
+  margin: 0;
+}
+
+.infoList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--scale-md);
+  list-style: none;
+  margin: var(--scale-sm) 0 0;
+  padding: 0;
+}
+
+.infoItem {
+  display: flex;
+  align-items: center;
+  gap: var(--scale-sm);
+}
+
+.infoIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: var(--radius-lg);
+  background: var(--surface-container-high);
+  color: var(--on-surface-variant);
+  font-size: 16px;
+}
+
+.infoLabel {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-label-sm);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--on-surface-variant);
+}
+
+.infoValue {
+  display: block;
+  font-weight: var(--font-weight-semibold);
+  color: var(--on-surface);
+}
+
+/* ---------- Right column: form card ---------- */
+.card {
+  background: transparent;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-xl);
+  padding: var(--scale-lg);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 var(--scale-md);
+}
+
+@media (max-width: 480px) {
+  .row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Form.Item's own label is a real <label> inside .formItem's subtree —
+   no need to reference antd's internal class name to style it. */
+.formItem label {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-label-sm);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--on-surface-variant);
+  height: auto;
+}
+
+/* ---------- Inputs / textarea ----------
+   .input is passed straight into antd's className prop, so it lands on the
+   actual <input>/<textarea> element — plain selectors reach it directly. */
+.input {
+  background: var(--surface-container);
+  border: 1px solid var(--outline-variant);
+  color: var(--on-surface);
+}
+
+.input::placeholder {
+  color: var(--on-surface-muted);
+}
+
+.input:hover,
+.input:focus {
+  background: var(--surface-container);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px var(--brand-soft);
+}
+
+/* ---------- Submit button ----------
+   Same story: .submitBtn lands on the real <button>. */
+.submitBtn {
+  height: 44px;
+  background: var(--primary);
+  color: var(--on-primary);
+  border: none;
+  font-family: var(--font-mono);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+}
+
+.submitBtn:hover {
+  background: var(--primary);
+  color: var(--on-primary);
+  box-shadow: var(--glow-primary);
+}

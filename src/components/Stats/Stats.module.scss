@@ -1,0 +1,89 @@
+/* =============================================================================
+   Stats.module.css
+   -----------------------------------------------------------------------------
+   Pixel-sampled from the reference:
+   - card fill == page background exactly (no surface tint) — it's an outline
+     card, not a filled one. Border reads as a faint white/~0.05 line, so it
+     uses --glass-border (already white/0.1 in your tokens) rather than the
+     stronger --outline-variant.
+   - big numbers matched --primary exactly (174,198,255).
+   - labels matched --on-surface-muted, not --on-surface-variant (labels are
+     dimmer than typical secondary text here).
+   - the separators between stats are short centered strokes, not full-height
+     borders — built with a ::before pseudo-element sized to ~60% height.
+   ============================================================================= */
+
+.section {
+  padding-block: var(--scale-xl);
+}
+
+.card {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  background: transparent;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-xl);
+  padding: var(--scale-lg) var(--scale-md);
+  margin: 0;
+}
+
+.item {
+  position: relative;
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding-inline: var(--scale-sm);
+}
+
+/* Short, vertically-centered divider between items (not a full-height border) */
+.item + .item::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 1px;
+  height: 60%;
+  background: var(--glass-border-hover);
+}
+
+.value {
+  font-family: var(--font-geist);
+  font-weight: var(--font-weight-bold);
+  font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.25rem);
+  line-height: var(--line-height-tight);
+  color: var(--primary);
+  margin: 0;
+}
+
+.label {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-label-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--on-surface-muted);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+  text-align: center;
+  margin: 0;
+}
+
+/* ---------- Responsive: 2x2 grid on narrow screens ---------- */
+@media (max-width: 640px) {
+  .card {
+    flex-wrap: wrap;
+    row-gap: var(--scale-lg);
+  }
+
+  .item {
+    flex: 1 1 45%;
+  }
+
+  /* The centered short-divider look doesn't translate to a 2x2 wrap —
+     drop it there in favor of the row-gap spacing above. */
+  .item + .item::before {
+    display: none;
+  }
+}
